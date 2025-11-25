@@ -1,0 +1,634 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Professional Resume & Bio-data</title>
+    
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Roboto+Slab:wght@300;400;700&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome for Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <!-- jQuery CDN -->
+    <script src="https://code.jquery.com/jquery-3.6.0.min.js"></script>
+
+    <style>
+        /* DARK THEME VARIABLES */
+        :root {
+            --bg-color: #0f172a;         /* Dark Slate Background */
+            --card-bg: #1e293b;          /* Card Surface */
+            --primary-color: #38bdf8;    /* Electric Blue (Accents/Icons) */
+            --secondary-color: #94a3b8;  /* Muted Text (Slate 400) */
+            --text-color: #f1f5f9;       /* Main Text (Slate 100) */
+            --border-color: #334155;     /* Dark Border */
+            --header-gradient: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+            --hover-color: #0ea5e9;
+            --tag-bg: rgba(56, 189, 248, 0.1);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            line-height: 1.7;
+            padding: 20px;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* Container */
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            background: var(--card-bg);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.4);
+            border-radius: 12px;
+            overflow: hidden;
+            border: 1px solid var(--border-color);
+        }
+
+        /* Header Section */
+        header {
+            background: var(--header-gradient);
+            color: white;
+            padding: 50px;
+            display: flex;
+            align-items: center;
+            gap: 30px;
+            border-bottom: 1px solid var(--border-color);
+            position: relative;
+        }
+
+        /* Subtle pattern overlay for header */
+        header::after {
+            content: '';
+            position: absolute;
+            top: 0; left: 0; right: 0; bottom: 0;
+            background-image: radial-gradient(circle at 2px 2px, rgba(255,255,255,0.05) 1px, transparent 0);
+            background-size: 20px 20px;
+            pointer-events: none;
+        }
+
+        .profile-img-container {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 3px solid var(--primary-color);
+            box-shadow: 0 0 20px rgba(56, 189, 248, 0.3);
+            overflow: hidden;
+            flex-shrink: 0;
+            z-index: 1;
+        }
+
+        .profile-img-container img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        .header-content {
+            z-index: 1;
+        }
+
+        .header-content h1 {
+            font-family: 'Roboto Slab', serif;
+            font-size: 2.5rem;
+            margin-bottom: 5px;
+            color: #fff;
+            font-weight: 700;
+            letter-spacing: 0.5px;
+        }
+
+        .header-content p {
+            font-size: 1.1rem;
+            color: var(--primary-color);
+            font-weight: 400;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            margin-bottom: 15px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 20px;
+            font-size: 0.9rem;
+            color: #cbd5e1;
+        }
+
+        .contact-info span {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .contact-info i {
+            color: var(--primary-color);
+        }
+
+        /* Controls / Navigation */
+        .controls {
+            display: flex;
+            justify-content: center;
+            background: #172033; /* Slightly darker than card */
+            padding: 20px;
+            gap: 20px;
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .btn {
+            padding: 10px 30px;
+            border: 1px solid var(--border-color);
+            border-radius: 6px;
+            cursor: pointer;
+            font-weight: 500;
+            transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            background: transparent;
+            color: var(--secondary-color);
+            font-size: 0.95rem;
+        }
+
+        .btn:hover {
+            border-color: var(--primary-color);
+            color: var(--primary-color);
+        }
+
+        .btn-tab.active {
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--primary-color);
+            border-color: var(--primary-color);
+            box-shadow: 0 0 15px rgba(56, 189, 248, 0.1);
+        }
+
+        /* Main Content */
+        .main-content {
+            padding: 40px 50px;
+            min-height: 600px;
+        }
+
+        .section-title {
+            font-family: 'Roboto Slab', serif;
+            color: var(--text-color);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 15px;
+            margin-bottom: 30px;
+            font-size: 1.6rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-weight: 300;
+        }
+
+        .section-title i {
+            color: var(--primary-color);
+            font-size: 1.2rem;
+        }
+
+        /* Resume Styles */
+        .resume-item {
+            margin-bottom: 35px;
+            position: relative;
+            padding-left: 25px;
+            border-left: 2px solid var(--border-color);
+        }
+
+        .resume-item::before {
+            content: '';
+            position: absolute;
+            left: -6px;
+            top: 6px;
+            width: 10px;
+            height: 10px;
+            background: var(--bg-color);
+            border: 2px solid var(--primary-color);
+            border-radius: 50%;
+        }
+
+        .job-title {
+            font-weight: 600;
+            font-size: 1.2rem;
+            color: #fff;
+            margin-bottom: 4px;
+        }
+
+        .job-company {
+            color: var(--primary-color);
+            font-weight: 500;
+            font-size: 0.95rem;
+        }
+
+        .job-date {
+            font-size: 0.85rem;
+            color: var(--secondary-color);
+            font-style: italic;
+            margin-bottom: 12px;
+            display: block;
+        }
+
+        .resume-item ul {
+            list-style: none;
+        }
+
+        .resume-item ul li {
+            margin-bottom: 8px;
+            color: #cbd5e1;
+            font-size: 0.95rem;
+            position: relative;
+            padding-left: 15px;
+        }
+
+        .resume-item ul li::before {
+            content: '›';
+            position: absolute;
+            left: 0;
+            color: var(--primary-color);
+            font-weight: bold;
+            font-size: 1.2rem;
+            line-height: 1rem;
+            top: 3px;
+        }
+
+        .skills-grid {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 12px;
+        }
+
+        .skill-tag {
+            background: var(--tag-bg);
+            padding: 8px 18px;
+            border-radius: 4px;
+            text-align: center;
+            font-size: 0.9rem;
+            font-weight: 500;
+            color: var(--primary-color);
+            border: 1px solid rgba(56, 189, 248, 0.2);
+            transition: all 0.2s ease;
+        }
+        
+        .skill-tag:hover {
+            background: rgba(56, 189, 248, 0.2);
+            transform: translateY(-2px);
+        }
+
+        /* Bio-data Styles */
+        .biodata-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-bottom: 30px;
+        }
+
+        .biodata-table tr {
+            border-bottom: 1px solid var(--border-color);
+        }
+
+        .biodata-table tr:last-child {
+            border-bottom: none;
+        }
+
+        .biodata-table th {
+            text-align: left;
+            padding: 18px 10px;
+            width: 35%;
+            color: var(--primary-color);
+            font-weight: 500;
+            background-color: rgba(255, 255, 255, 0.02);
+        }
+
+        .biodata-table td {
+            padding: 18px 10px;
+            color: #e2e8f0;
+        }
+
+        .declaration {
+            margin-top: 40px;
+            padding: 25px;
+            background: rgba(255, 255, 255, 0.03);
+            border-left: 3px solid var(--primary-color);
+            border-radius: 0 6px 6px 0;
+            font-style: italic;
+            font-size: 0.95rem;
+            color: #cbd5e1;
+        }
+
+        /* Footer */
+        footer {
+            background: var(--bg-color);
+            color: var(--secondary-color);
+            text-align: center;
+            padding: 30px;
+            font-size: 0.85rem;
+            border-top: 1px solid var(--border-color);
+        }
+
+        /* Utility classes for toggling */
+        .hidden {
+            display: none;
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            header {
+                flex-direction: column;
+                text-align: center;
+                padding: 40px 20px;
+            }
+
+            .contact-info {
+                justify-content: center;
+            }
+
+            .biodata-table th, .biodata-table td {
+                display: block;
+                width: 100%;
+            }
+            
+            .biodata-table th {
+                padding-bottom: 5px;
+                color: var(--primary-color);
+                background: transparent;
+            }
+            
+            .biodata-table td {
+                padding-top: 0;
+                padding-bottom: 20px;
+                border-bottom: 1px solid var(--border-color);
+            }
+            
+            .main-content {
+                padding: 30px 20px;
+            }
+        }
+
+        /* Print Styles - Force Light Theme for Printing */
+        @media print {
+            @page { margin: 1cm; }
+            body { 
+                background: white !important; 
+                color: #000 !important;
+                -webkit-print-color-adjust: exact;
+            }
+            .container {
+                box-shadow: none;
+                width: 100%;
+                max-width: 100%;
+                border: none;
+                background: white !important;
+            }
+            header {
+                background: white !important;
+                color: black !important;
+                border-bottom: 2px solid #000;
+                padding: 20px 0;
+            }
+            header::after { display: none; }
+            .header-content h1 { color: #000 !important; }
+            .header-content p { color: #333 !important; }
+            .contact-info { color: #000 !important; }
+            .contact-info i { color: #000 !important; }
+            
+            .controls, footer { display: none !important; }
+            .hidden { display: none !important; }
+            
+            .section-title {
+                color: #000 !important;
+                border-bottom: 2px solid #333;
+            }
+            .job-title { color: #000 !important; }
+            .job-company { color: #333 !important; }
+            .job-date { color: #555 !important; }
+            .resume-item ul li { color: #000 !important; }
+            
+            .skill-tag {
+                border: 1px solid #000;
+                color: #000 !important;
+                background: transparent !important;
+            }
+            
+            .biodata-table th { color: #000 !important; background: transparent !important; }
+            .biodata-table td { color: #000 !important; }
+            .declaration { color: #000 !important; border-color: #000; background: transparent !important; }
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- Header -->
+    <header>
+        <div class="profile-img-container">
+            <!-- Updated Image Tag: Looks for profile.jpg, falls back to initials if not found -->
+            <img src="profile.jpg" 
+                 onerror="this.src='https://ui-avatars.com/api/?name=Dhruthishree+Narayan&background=0f172a&color=38bdf8&size=200&font-size=0.4'" 
+                 alt="Profile Photo">
+        </div>
+        <div class="header-content">
+            <h1 id="p-name">Dhruthishree Narayan</h1>
+            <p id="p-title">Computer Science Graduate</p>
+            
+            <div class="contact-info">
+                <span><i class="fas fa-envelope"></i> dhruhtishreenarayan28@gmail.com</span>
+                <span><i class="fas fa-phone"></i> +91 86186 99608</span>
+                <span><i class="fas fa-map-marker-alt"></i> Shivamogga, India</span>
+            </div>
+        </div>
+    </header>
+
+    <!-- Navigation Controls -->
+    <div class="controls">
+        <button class="btn btn-tab active" data-target="resume">
+            <i class="fas fa-briefcase"></i> Resume
+        </button>
+        <button class="btn btn-tab" data-target="biodata">
+            <i class="fas fa-user-circle"></i> Bio-data
+        </button>
+    </div>
+
+    <!-- Main Content Area -->
+    <div class="main-content">
+        
+        <!-- RESUME SECTION -->
+        <div id="resume-section" class="content-section">
+            
+            <section>
+                <div class="section-title">
+                    <i class="fas fa-bullseye"></i> Career Objective
+                </div>
+                <p style="margin-bottom: 20px; color: #cbd5e1;">
+                    Aspiring Software Engineer with a robust foundation in Java, Python, and C, combined with a strong command of Data Structures and Algorithms (DSA). Passionate about Data Science and Web Development (React, HTML/CSS), I am seeking a challenging entry-level position to leverage my technical skills in building efficient, scalable solutions while continuously learning and contributing to organizational success.
+                </p>
+            </section>
+
+            <section>
+                <div class="section-title">
+                    <i class="fas fa-laptop-code"></i> Projects
+                </div>
+                
+                <div class="resume-item">
+                    <div class="job-title">Minor Project: Smart Lyric Video Generator</div>
+                    <div class="job-company">Academic Project</div>
+                    <span class="job-date">Recent</span>
+                    <ul>
+                        <li>Developed a web-based application to generate lyric videos automatically.</li>
+                        <li>Implemented algorithms to synchronize text lyrics with audio timestamps.</li>
+                        <li>Designed a user-friendly interface using HTML, CSS, and React.</li>
+                    </ul>
+                </div>
+
+                <div class="resume-item">
+                    <div class="job-title">Online Resume Checker</div>
+                    <div class="job-company">Streamlit Project</div>
+                    <span class="job-date">Recent</span>
+                    <ul>
+                        <li>Built a resume parsing tool using Python and Streamlit to match resumes with job descriptions.</li>
+                        <li>Implemented logic to calculate a compatibility score based on keyword overlap.</li>
+                        <li>Created a simple, intuitive UI for users to upload PDFs and view analysis results.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section>
+                <div class="section-title">
+                    <i class="fas fa-graduation-cap"></i> Education
+                </div>
+                <div class="resume-item">
+                    <div class="job-title">Bachelor of Engineering (CSE)</div>
+                    <div class="job-company">Jawaharlal New College of Engineering</div>
+                    <span class="job-date">Pursuing</span>
+                </div>
+                <div class="resume-item">
+                    <div class="job-title">Pre-University Course (Science)</div>
+                    <div class="job-company">Adichunchangiri PU College</div>
+                    <span class="job-date">Percentage: 96%</span>
+                </div>
+            </section>
+
+            <section>
+                <div class="section-title">
+                    <i class="fas fa-trophy"></i> Achievements & Co-Curriculars
+                </div>
+                <div class="resume-item">
+                    <div class="job-title">Hackathons & Tech Events</div>
+                    <span class="job-date">Ongoing</span>
+                    <ul>
+                        <li>Actively participated in multiple college and state-level Hackathons, demonstrating rapid prototyping and teamwork skills.</li>
+                        <li>Regular participant in technical quizzes and coding competitions, consistently staying updated with the latest industry trends.</li>
+                    </ul>
+                </div>
+            </section>
+
+            <section>
+                <div class="section-title">
+                    <i class="fas fa-tools"></i> Technical Skills & Interests
+                </div>
+                <div class="skills-grid">
+                    <div class="skill-tag">Java</div>
+                    <div class="skill-tag">C</div>
+                    <div class="skill-tag">Python</div>
+                    <div class="skill-tag">Data Structures (DSA)</div>
+                    <div class="skill-tag">Data Science</div>
+                    <div class="skill-tag">React.js</div>
+                    <div class="skill-tag">HTML & CSS</div>
+                    <div class="skill-tag">JavaScript</div>
+                </div>
+            </section>
+        </div>
+
+        <!-- BIO-DATA SECTION (Hidden by default) -->
+        <div id="biodata-section" class="content-section hidden">
+            
+            <div class="section-title">
+                <i class="fas fa-info-circle"></i> Personal Profile
+            </div>
+
+            <table class="biodata-table">
+                <tr>
+                    <th>Full Name</th>
+                    <td>Dhruthishree Narayan</td>
+                </tr>
+                <tr>
+                    <th>Date of Birth</th>
+                    <td>4th July, 2005</td>
+                </tr>
+                <tr>
+                    <th>Gender</th>
+                    <td>Female</td>
+                </tr>
+                <tr>
+                    <th>Nationality</th>
+                    <td>Indian</td>
+                </tr>
+                <tr>
+                    <th>Languages Known</th>
+                    <td>English, Kannada</td>
+                </tr>
+            </table>
+
+            <div class="section-title">
+                <i class="fas fa-running"></i> Hobbies & Interests
+            </div>
+            <p style="color: #cbd5e1;">Photography, Hiking, Chess, Open Source Contributing, Cooking.</p>
+
+            <div class="declaration">
+                <strong>Declaration:</strong><br>
+                I hereby declare that the details furnished above are true and correct to the best of my knowledge and belief.
+                <br><br>
+                <div style="display: flex; justify-content: space-between; margin-top: 20px;">
+                    <span><strong>Date:</strong> <span id="current-date"></span></span>
+                    <span><strong>Signature:</strong> <em>Dhruthishree Narayan</em></span>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <footer>
+        <p>&copy; 2025 Dhruthishree Narayan. Designed with HTML, CSS, and jQuery.</p>
+    </footer>
+</div>
+
+<script>
+    $(document).ready(function() {
+        // Set current date for declaration
+        const options = { year: 'numeric', month: 'long', day: 'numeric' };
+        $('#current-date').text(new Date().toLocaleDateString(undefined, options));
+
+        // Tab Switching Logic
+        $('.btn-tab').click(function() {
+            // Remove active class from all buttons
+            $('.btn-tab').removeClass('active');
+            
+            // Add active class to clicked button
+            $(this).addClass('active');
+            
+            // Get target ID
+            const target = $(this).data('target');
+            
+            // Fade out all sections then fade in target
+            $('.content-section').hide();
+            
+            if(target === 'resume') {
+                $('#resume-section').fadeIn(300);
+                // Update Header text slightly for context
+                $('#p-title').text('Computer Science Graduate');
+            } else {
+                $('#biodata-section').fadeIn(300);
+                $('#p-title').text('Personal Profile & Bio-data');
+            }
+        });
+    });
+</script>
+
+</body>
+</html>
